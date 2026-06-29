@@ -1,0 +1,21 @@
+{
+  "rows_used": 274967,
+  "date_range": [
+    "2022-03-15 16:10:34+00:00",
+    "2026-06-29 00:56:37+00:00"
+  ],
+  "n_oblasts": 25,
+  "median_duration_min": 48.5,
+  "mean_duration_min": 117.3,
+  "peak_month": "2026-03-01",
+  "peak_month_oblast_hours": 5570.0,
+  "top5_oblasts_by_hours": {
+    "Dnipropetrovska oblast": 28210.0,
+    "Donetska oblast": 20736.0,
+    "Kharkivska oblast": 16314.0,
+    "Sumska oblast": 14773.0,
+    "Zaporizka oblast": 12682.0
+  },
+  "busiest_hour_utc": 2,
+  "quietest_hour_utc": 5
+}

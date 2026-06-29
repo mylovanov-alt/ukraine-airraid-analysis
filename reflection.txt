@@ -1,0 +1,9 @@
+My first version was the obvious one: descriptive charts plus a naive daily-count
+forecast that no model could beat — I had accepted the AI's first framing. That was
+what went wrong. I adjusted by challenging it: reframing the problem spatio-temporally
+(where it is dangerous, and a self-exciting hazard for what comes next), rebuilding the
+core metric to survive the Dec-2025 oblast-to-raion reporting change, and validating
+everything out-of-sample. I also made the AI independently re-collect the official
+Telegram channel to verify the dataset before trusting it. The final version is better
+because it tests falsifiable hypotheses — confirming some, refuting others — and finds
+real predictive skill where the first attempt found none.

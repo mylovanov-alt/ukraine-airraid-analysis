@@ -1,0 +1,25 @@
+{
+  "horizon_days": 14,
+  "backtest": [
+    {
+      "model": "naive (last value)",
+      "MAE": 28.8,
+      "RMSE": 48.6,
+      "MAPE%": 288.3
+    },
+    {
+      "model": "seasonal-naive (7d)",
+      "MAE": 28.0,
+      "RMSE": 47.7,
+      "MAPE%": 287.9
+    },
+    {
+      "model": "moving avg (28d)",
+      "MAE": 30.9,
+      "RMSE": 52.4,
+      "MAPE%": 327.6
+    }
+  ],
+  "best_model": "seasonal-naive (7d)",
+  "interpretation": "low skill vs naive baselines expected \u2014 exogenously driven series"
+}

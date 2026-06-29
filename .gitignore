@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+*.session
+*.session-journal
+# large / regenerable data (fetch or recompute via the scripts)
+data/raw/
+data/canonical/
+data/processed/*.csv
+data/processed/manual_check/*.csv
