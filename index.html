@@ -1,0 +1,36 @@
+<!doctype html><html lang=en><head><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Ukraine air-raid alerts — reports</title>
+<style>
+:root{color-scheme:light}
+body{font:16px/1.6 -apple-system,Segoe UI,Roboto,Arial;max-width:760px;margin:48px auto;padding:0 20px;color:#1b1b1b}
+h1{font-size:26px;margin:.1em 0} .sub{color:#666;margin:.2em 0 1.4em}
+a.card{display:block;border:1px solid #e3e6ea;border-radius:10px;padding:14px 18px;margin:10px 0;text-decoration:none;color:inherit;background:#f9fafb}
+a.card:hover{border-color:#c0392b;background:#fff}
+a.card b{font-size:17px} a.card span{display:block;color:#555;font-size:14px;margin-top:3px}
+.docs{margin-top:24px;font-size:14px;color:#444} .docs a{color:#1a4480}
+.foot{color:#888;font-size:13px;margin-top:36px;border-top:1px solid #eee;padding-top:10px}
+</style></head><body>
+<h1>Where the sky is dangerous</h1>
+<p class="sub">Reading Ukraine's air war from 275,000 air-raid alerts (2022–2026). One command
+(<code>python3 run_all.py</code>) downloads the data, runs the full analysis, and rebuilds every report below.</p>
+
+<a class="card" href="report_public_uk.html"><b>🇺🇦 Public report (Ukrainian)</b><span>Plain-language explainer: where it's dangerous, how the threat changed, what can be predicted.</span></a>
+<a class="card" href="report_raion_standalone.html"><b>District (raion) report</b><span>Readable analysis at district resolution, every figure explained, with the rare-attack / stockpile section.</span></a>
+<a class="card" href="report_technical.html"><b>Technical report (oblast)</b><span>Analyst register: significance tests, methods, raw-test appendix.</span></a>
+<a class="card" href="report_raion.html"><b>Oblast vs raion comparison</b><span>What changes at finer resolution; the other reports embedded as appendices.</span></a>
+<a class="card" href="paper.html"><b>Academic paper (with formulas)</b><span>Abstract, methods with equations (MathJax), results, references.</span></a>
+
+<div class="docs">
+Documentation:
+<a href="README.md">README</a> ·
+<a href="ANALYSIS.md">ANALYSIS</a> ·
+<a href="TECHNICAL_MEMO.md">TECHNICAL_MEMO</a> ·
+<a href="VERDICT.md">VERDICT</a> (data validation) ·
+<a href="VALIDATION.md">VALIDATION</a> (synthetic ground-truth tests) ·
+<a href="FUTURE_RESEARCH.md">FUTURE_RESEARCH</a>
+</div>
+<p class="foot">Authors: Tymofiy Mylovanov &amp; Claude (Anthropic). Data:
+<a href="https://github.com/Vadimkin/ukrainian-air-raid-sirens-dataset">Vadimkin dataset</a>
+(source: @air_alert_ua). MIT.</p>
+</body></html>

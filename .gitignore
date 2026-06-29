@@ -1,11 +1,26 @@
-__pycache__/
-*.pyc
-.DS_Store
+# --- secrets ---
 .env
 *.session
 *.session-journal
-# large / regenerable data (fetch or recompute via the scripts)
-data/raw/
+
+# --- caches / OS ---
+__pycache__/
+*.pyc
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+
+# --- data (downloaded by run_all.py, or regenerable) ---
 data/canonical/
-data/processed/*.csv
-data/processed/manual_check/*.csv
+data/raw/
+data/processed/
+
+# --- synthetic validation: keep generators, drop heavy run artifacts ---
+synthetic_tests/*/src/
+synthetic_tests/*/data/
+synthetic_tests/*/figures/
+synthetic_tests/*/*.html
+synthetic_tests/*/run_all.py
+
+# NOTE: generated figures/ and report_*.html / paper.html ARE committed on purpose
+# (so reviewers can open them and GitHub Pages can serve them).

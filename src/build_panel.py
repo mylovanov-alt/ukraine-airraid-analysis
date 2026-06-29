@@ -63,12 +63,30 @@ nat = ob.groupby("date").agg(hours=("hours","sum"), night_hours=("night_hours","
                              n_oblasts_active=("hours", lambda x:(x>0).sum())).reset_index()
 nat.to_csv(P/"panel_national_daily.csv", index=False)
 
-# raion x day (recent regime; summed capped durations)
+# raion x day — overlap-merged via a 10-min occupancy grid, exactly like oblast,
+# so hours/day is bounded by 24 (the old "sum of durations" double-counted overlaps
+# and attributed cross-midnight alerts to the start day, yielding >24 h/day).
 rd = df[df.level=="raion"].copy()
-rd["dur_h"] = (rd.f-rd.s).dt.total_seconds()/3600
-rd["date"] = rd.s.dt.floor("D")
-ra = rd.groupby(["oblast","raion","date"]).agg(hours=("dur_h","sum"), n_starts=("dur_h","size")).reset_index()
+rd["rk"] = rd.oblast.astype(str) + "||" + rd.raion.astype(str)
+rks = sorted(rd.rk.unique()); ridx = {k:i for i,k in enumerate(rks)}
+rgrid = np.zeros((len(rks), nbins), dtype=bool)
+rs = ((rd.s - t0).dt.total_seconds() // BIN).astype(int).values
+rf = ((rd.f - t0).dt.total_seconds() // BIN).astype(int).values + 1
+rk_i = rd.rk.map(ridx).values
+for k,a,b in zip(rk_i, rs, rf):
+    if b>a: rgrid[k, a:b] = True
+ndays_full = nbins // bins_per_day
+cube = rgrid[:, :ndays_full*bins_per_day].reshape(len(rks), ndays_full, bins_per_day)
+hours_rd = cube.sum(axis=2) * (BIN/3600.0)               # (n_raion, n_day), each <= 24
+day_labels = t0 + pd.to_timedelta(np.arange(ndays_full)*86400, unit="s")
+ii, jj = np.where(hours_rd > 0)
+ra = pd.DataFrame({"oblast":[rks[i].split("||")[0] for i in ii],
+                   "raion":[rks[i].split("||")[1] for i in ii],
+                   "date": day_labels[jj], "hours": hours_rd[ii,jj]})
+rst = rd.assign(date=rd.s.dt.floor("D")).groupby(["oblast","raion","date"]).size().rename("n_starts").reset_index()
+ra = ra.merge(rst, on=["oblast","raion","date"], how="left").fillna({"n_starts":0})
 ra.to_csv(P/"panel_raion_daily.csv", index=False)
+assert ra.hours.max() <= 24.0001, f"raion hours/day exceeds 24: {ra.hours.max()}"
 
 print("panels written:")
 print(" oblast-daily:", ob.shape, "| dates", ob.date.min().date(), "->", ob.date.max().date())

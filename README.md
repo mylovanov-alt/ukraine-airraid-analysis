@@ -2,8 +2,8 @@
 
 A Python study of **4+ years of Ukrainian air-raid alerts** (275k events, 2022–2026) that asks three
 questions a civilian and a planner actually care about: **where is it dangerous, how has that changed, and
-can the next day/week be predicted?** AI was the primary engineering tool throughout (see the AI log in the
-submission).
+can the next day/week be predicted?** AI was the primary engineering tool throughout; the cleaned transcript
+lives at [`ai_log/conversation_log.md`](ai_log/conversation_log.md).
 
 > Built for the AI Agentic Summer School 2026, Stage 2. Status: **v0.1, preliminary.**
 
